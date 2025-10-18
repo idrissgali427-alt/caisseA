@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système de Caisse - Galibusiness Immobilier</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-title">
+            <h1>Galibusiness Immobilier</h1>
+        </div>
+        <div class="header-info-right">
+            <p>Responsable: <input type="text" id="responsable-name" placeholder="Nom du Responsable" autocomplete="name"></p>
+            <p id="datetime"></p>
+            <p><a href="#" class="nav-link print-button" data-target="rapport-reçu" id="header-receipt-link">Reçu de Rapport</a></p>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar" aria-label="Navigation principale">
+            <h2>Navigation</h2>
+            <ul>
+                <li><a href="#entreprise-section" class="nav-link active" data-target="entreprise" aria-current="page">Entreprise</a></li>
+                <li><a href="#superviseur-section" class="nav-link" data-target="superviseur">Superviseur</a></li>
+                <li><a href="#travailleur-directe-section" class="nav-link" data-target="travailleur-directe">Travailleur Direct</a></li>
+                <li><a href="#formulaire-versement-travailleur-directe-section" class="nav-link" data-target="formulaire-versement-travailleur-directe">Versement Travailleur Direct</a></li>
+                <li><a href="#maison-section" class="nav-link" data-target="maison">Enregistrer Maison</a></li>
+                <li><a href="#locataire-section" class="nav-link" data-target="locataire">Locataire</a></li>
+                <li><a href="#paiement-loyer-section" class="nav-link" data-target="paiement-loyer">Paiement Loyer</a></li>
+                <li><a href="#point-de-vente-section" class="nav-link" data-target="point-de-vente">Ajout de Point de Vente</a></li>
+                <li><a href="#versement-section" class="nav-link" data-target="versement">Versement des Points de Vente</a></li>
+                <li><a href="#bilan-section" class="nav-link" data-target="bilan">Bilan Global</a></li>
+                <li><a href="#diagrammes-section" class="nav-link" data-target="diagrammes">Diagrammes</a></li>
+                <li><a href="#rapport-reçu-section" class="nav-link" data-target="rapport-reçu">Reçu de Rapport</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <section id="entreprise-section" class="form-section active">
+                <h2>Formulaire Entreprise</h2>
+                <p class="subtitle">Enregistrez les informations sur les entreprises partenaires.</p>
+                <form id="entreprise-form" class="responsive-form">
+                    <input type="hidden" id="entreprise-id" value="">
+                    
+                    <label for="entreprise-rapport">Numéro de Rapport:</label>
+                    <input type="text" id="entreprise-rapport" readonly placeholder="Généré automatiquement (Ex: ENT-2025-001)">
+                    
+                    <label for="entreprise-type">Type d'entreprise:</label>
+                    <input type="text" id="entreprise-type" required placeholder="Ex: Société de construction" autocomplete="organization-title">
+
+                    <label for="entreprise-responsable-form">Nom du Responsable:</label>
+                    <input type="text" id="entreprise-responsable-form" readonly placeholder="S'affiche automatiquement" autocomplete="name">
+
+                    <button type="submit">Enregistrer Entreprise</button>
+                </form>
+
+                <h3>Tableau des Entreprises
+                    <button type="button" class="print-button" data-target-id="entreprise-table" data-receipt-title="Reçu Tableau des Entreprises">Imprimer Tableau</button>
+                </h3>
+                <table id="entreprise-table">
+                    <caption>Tableau des entreprises enregistrées: Consultez et gérez les entreprises.</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Numéro de Rapport</th> 
+                            <th scope="col">Type d'entreprise</th>
+                            <th scope="col">Nom du Responsable (Entreprise)</th>
+                            <th scope="col">Nom du Responsable (App)</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+
+            ---
+
+            <section id="superviseur-section" class="form-section">
+                <h2>Formulaire Superviseur</h2>
+                <p class="subtitle">Enregistrez les informations sur les superviseurs.</p>
+                <form id="superviseur-form" class="responsive-form">
+                    <input type="hidden" id="superviseur-id" value="">
+                    <label for="superviseur-rapport">Numéro de Rapport:</label>
+                    <input type="text" id="superviseur-rapport" readonly placeholder="Généré automatiquement (Ex: SUP-2025-001)">
+
+                    <label for="superviseur-code">Code de Service:</label>
+                    <input type="text" id="superviseur-code" required placeholder="Ex: SVC001" autocomplete="off">
+
+                    <label for="superviseur-nom">Nom & Prénom:</label>
+                    <input type="text" id="superviseur-nom" required placeholder="Ex: Marie Curie" autocomplete="name">
+
+                    <label for="superviseur-telephone">Téléphone:</label>
+                    <input type="tel" id="superviseur-telephone" required placeholder="Ex: +242 06 123 4567" autocomplete="tel">
+
+                    <label for="superviseur-adresse">Adresse:</label>
+                    <input type="text" id="superviseur-adresse" required placeholder="Ex: 123 Rue Principale, Quartier X" autocomplete="address-line1">
+
+                    <label for="superviseur-type-entreprise">Type d'entreprise:</label>
+                    <select id="superviseur-type-entreprise" required>
+                        <option value="" disabled selected hidden>-- Sélectionnez un type d'entreprise --</option>
+                        </select>
+
+                    <label for="superviseur-point-de-vente">Points de Vente Contrôlés:</label>
+                    <textarea id="superviseur-point-de-vente" placeholder="Ex: Agence Centre-Ville, Agence Nord (séparer par des virgules)"></textarea>
+                    <small id="superviseur-pdv-help">Indiquez les points de vente que ce superviseur contrôle (séparer par des virgules si plusieurs).</small>
+
+                    <label for="superviseur-photo">Photo:</label>
+                    <input type="file" id="superviseur-photo" accept="image/*" aria-describedby="photo-help">
+                    <small id="photo-help">Téléchargez une photo du superviseur (formats acceptés : JPG, PNG).</small>
+
+                    <button type="submit">Enregistrer Superviseur</button>
+                </form>
+
+                <h3>Tableau des Superviseurs
+                    <button type="button" class="print-button" data-target-id="superviseur-table" data-receipt-title="Reçu Tableau des Superviseurs">Imprimer Tableau</button>
+                </h3>
+                <table id="superviseur-table">
+                    <caption>Liste des superviseurs enregistrés</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Numéro de Rapport</th>
+                            <th scope="col">Code de Service</th>
+                            <th scope="col">Nom & Prénom</th>
+                            <th scope="col">Téléphone</th>
+                            <th scope="col">Adresse</th>
+                            <th scope="col">Type d'entreprise</th>
+                            <th scope="col">Points de Vente Contrôlés</th>
+                            <th scope="col">Photo</th>
+                            <th scope="col">Nom du Responsable</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+
+            ---
+
+            <section id="travailleur-directe-section" class="form-section">
+                <h2>Formulaire Travailleur Direct</h2>
+                <p class="subtitle">Enregistrez les informations sur les travailleurs directs.</p>
+                <form id="travailleur-directe-form" class="responsive-form">
+                    <input type="hidden" id="travailleur-directe-id" value="">
+                    <label for="travailleur-directe-rapport">Numéro de Rapport:</label>
+                    <input type="text" id="travailleur-directe-rapport" readonly placeholder="Généré automatiquement (Ex: TRV-2025-001)">
+
+                    <label for="travailleur-directe-code-service">Code de Service:</label>
+                    <input type="text" id="travailleur-directe-code-service" required placeholder="Ex: SVC-TD-001">
+
+                    <label for="travailleur-directe-nom">Nom & Prénom:</label>
+                    <input type="text" id="travailleur-directe-nom" required placeholder="Ex: Albertine Ndinga" autocomplete="name">
+
+                    <label for="travailleur-directe-telephone">Téléphone:</label>
+                    <input type="tel" id="travailleur-directe-telephone" required placeholder="Ex: +242 05 123 4567" autocomplete="tel">
+
+                    <label for="travailleur-directe-type-entreprise">Type d'entreprise:</label>
+                    <select id="travailleur-directe-type-entreprise" required>
+                        <option value="" disabled selected hidden>-- Sélectionnez un type d'entreprise --</option>
+                        </select>
+
+                    <label for="travailleur-directe-point-de-vente">Point de Vente:</label>
+                    <input type="text" id="travailleur-directe-point-de-vente" required placeholder="Ex: Agence Sud" autocomplete="organization">
+
+                    <label for="travailleur-directe-photo">Photo:</label>
+                    <input type="file" id="travailleur-directe-photo" accept="image/*" aria-describedby="td-photo-help">
+                    <small id="td-photo-help">Téléchargez une photo du travailleur direct (formats acceptés : JPG, PNG).</small>
+
+                    <button type="submit">Enregistrer Travailleur Direct</button>
+                </form>
+
+                <h3>Tableau des Travailleurs Directs
+                    <button type="button" class="print-button" data-target-id="travailleur-directe-table" data-receipt-title="Reçu Tableau des Travailleurs Directs">Imprimer Tableau</button>
+                </h3>
+                <table id="travailleur-directe-table">
+                    <caption>Tableau des travailleurs directs enregistrés</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Numéro de Rapport</th>
+                            <th scope="col">Code de Service</th>
+                            <th scope="col">Nom & Prénom</th>
+                            <th scope="col">Téléphone</th>
+                            <th scope="col">Type d'entreprise</th>
+                            <th scope="col">Point de Vente</th>
+                            <th scope="col">Photo</th>
+                            <th scope="col">Nom du Responsable</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+
+            ---
+
+            <section id="formulaire-versement-travailleur-directe-section" class="form-section">
+                <h2>Formulaire de Versement Travailleur Direct</h2>
+                <p class="subtitle">Enregistrez les versements pour les travailleurs directs.</p>
+                <form id="versement-travailleur-directe-form" class="responsive-form">
+                    <input type="hidden" id="versement-travailleur-directe-id" value="">
+                    <label for="vtd-numero-rapport">Numéro de Rapport:</label>
+                    <input type="text" id="vtd-numero-rapport" readonly placeholder="Généré automatiquement (Ex: VTD-2025-001)">
+
+                    <label for="vtd-code-service">Code Service:</label>
+                    <select id="vtd-code-service" required>
+                        <option value="" disabled selected hidden>-- Sélectionnez un code de service --</option>
+                        </select>
+
+                    <label for="vtd-nom-prenom">Nom & Prénom:</label>
+                    <input type="text" id="vtd-nom-prenom" readonly placeholder="S'affiche automatiquement">
+
+                    <label for="vtd-type-entreprise">Type d'entreprise:</label>
+                    <input type="text" id="vtd-type-entreprise" readonly placeholder="S'affiche automatiquement">
+                    
+                    <label for="vtd-point-de-vente">Point de Vente:</label>
+                    <input type="text" id="vtd-point-de-vente" readonly placeholder="S'affiche automatiquement après sélection du code de service">
+
+                    <label for="vtd-montant-verser">Montant Versé:</label>
+                    <input type="number" id="vtd-montant-verser" step="0.01" required min="0" placeholder="Ex: 150000.00">
+
+                    <label for="vtd-depenses">Dépenses:</label>
+                    <input type="number" id="vtd-depenses" step="0.01" value="0" min="0" placeholder="Ex: 10000.00">
+
+                    <label for="vtd-justificatif">Justificatif (Photo/PDF):</label>
+                    <input type="file" id="vtd-justificatif" accept="image/*,.pdf" aria-describedby="vtd-justificatif-help" required>
+                    <small id="vtd-justificatif-help">Téléchargez une photo ou un PDF du justificatif.</small>
+
+                    <button type="submit">Enregistrer Versement</button>
+                </form>
+
+                <h3>Tableau des Versements Travailleurs Directs
+                    <button type="button" class="print-button" data-target-id="versement-travailleur-directe-table" data-receipt-title="Reçu Tableau des Versements Travailleurs Directs">Imprimer Tableau</button>
+                </h3>
+                <table id="versement-travailleur-directe-table">
+                    <caption>Tableau des versements aux travailleurs directs</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Numéro de Rapport</th>
+                            <th scope="col">Code Service</th>
+                            <th scope="col">Nom & Prénom</th>
+                            <th scope="col">Type d'entreprise</th>
+                            <th scope="col">Point de Vente</th>
+                            <th scope="col">Montant Versé</th>
+                            <th scope="col">Dépenses</th>
+                            <th scope="col">Justificatif</th>
+                            <th scope="col">Nom du Responsable</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+
+            ---
+
+            <section id="maison-section" class="form-section">
+                <h2>Formulaire Enregistrer Maison</h2>
+                <p class="subtitle">Ajoutez de nouvelles maisons à louer.</p>
+                <form id="maison-form" class="responsive-form">
+                    <input type="hidden" id="maison-id" value="">
+                    <label for="maison-rapport">Numéro de Rapport:</label>
+                    <input type="text" id="maison-rapport" readonly placeholder="Généré automatiquement (Ex: MAI-2025-001)">
+
+                    <label for="maison-code">Code de Maison:</label>
+                    <input type="text" id="maison-code" required placeholder="Ex: M-005" autocomplete="off">
+
+                    <label for="maison-montant-louer">Montant du Loyer:</label>
+                    <input type="number" id="maison-montant-louer" step="0.01" required min="0" placeholder="Ex: 500000.00">
+
+                    <label for="maison-quotient">Quotient:</label>
+                    <input type="number" id="maison-quotient" step="0.01" required min="0" placeholder="Ex: Montant du loyer * 2 (pour 2 mois) ou plus">
+
+                    <label for="maison-adresse">Adresse & Quartier:</label>
+                    <input type="text" id="maison-adresse" required placeholder="Ex: 15 Rue des Fleurs, Quartier C" autocomplete="address-line1">
+
+                    <label for="maison-pieces">Nombre de Pièces:</label>
+                    <input type="number" id="maison-pieces" required min="1" placeholder="Ex: 3">
+
+                    <label for="maison-description">Description:</label>
+                    <textarea id="maison-description" placeholder="Informations supplémentaires sur la maison..."></textarea>
+
+                    <label for="maison-statut">Statut:</label>
+                    <select id="maison-statut">
+                        <option value="Disponible">Disponible</option>
+                        <option value="Occupée">Occupée</option>
+                    </select>
+
+                    <button type="submit">Enregistrer Maison</button>
+                </form>
+
+                <h3>Tableau des Maisons
+                    <button type="button" class="print-button" data-target-id="maison-table" data-receipt-title="Reçu Tableau des Maisons">Imprimer Tableau</button>
+                </h3>
+                <table id="maison-table">
+                    <caption>Tableau des maisons enregistrées</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Numéro de Rapport</th>
+                            <th scope="col">Code de Maison</th>
+                            <th scope="col">Montant du Loyer</th>
+                            <th scope="col">Quotient</th>
+                            <th scope="col">Adresse & Quartier</th>
+                            <th scope="col">Nombre de Pièces</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Statut</th>
+                            <th scope="col">Nom du Responsable</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+
+            ---
+
+            <section id="locataire-section" class="form-section">
+                <h2>Formulaire Locataire</h2>
+                <p class="subtitle">Enregistrez les informations des locataires.</p>
+                <form id="locataire-form" class="responsive-form">
+                    <input type="hidden" id="locataire-id" value="">
+                    <label for="locataire-rapport">Numéro de Rapport:</label>
+                    <input type="text" id="locataire-rapport" readonly placeholder="Généré automatiquement (Ex: LOC-2025-001)">
+
+                    <label for="locataire-code-maison">Code Maison:</label>
+                    <select id="locataire-code-maison" required>
+                        <option value="" disabled selected hidden>-- Sélectionnez une maison --</option>
+                        </select>
+
+                    <label for="locataire-nom">Nom & Prénom:</label>
+                    <input type="text" id="locataire-nom" required placeholder="Ex: Jeanne Duval" autocomplete="name">
+
+                    <label for="locataire-profession">Profession:</label>
+                    <input type="text" id="locataire-profession" placeholder="Ex: Ingénieur" autocomplete="organization-title">
+
+                    <label for="locataire-photo">Photo du Locataire:</label>
+                    <input type="file" id="locataire-photo" accept="image/*" aria-describedby="locataire-photo-help">
+                    <small id="locataire-photo-help">Téléchargez une photo du locataire.</small>
+
+                    <button type="submit">Enregistrer Locataire</button>
+                </form>
+
+                <h3>Tableau des Locataires
+                    <button type="button" class="print-button" data-target-id="locataire-table" data-receipt-title="Reçu Tableau des Locataires">Imprimer Tableau</button>
+                </h3>
+                <table id="locataire-table">
+                    <caption>Tableau des locataires enregistrés</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Numéro de Rapport</th>
+                            <th scope="col">Code Maison</th>
+                            <th scope="col">Nom & Prénom</th>
+                            <th scope="col">Profession</th>
+                            <th scope="col">Photo</th>
+                            <th scope="col">Nom du Responsable (App)</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+
+            ---
+
+            <section id="paiement-loyer-section" class="form-section">
+                <h2>Formulaire Paiement du Loyer</h2>
+                <p class="subtitle">Enregistrez les paiements de loyer des locataires.</p>
+                <form id="paiement-loyer-form" class="responsive-form">
+                    <input type="hidden" id="paiement-loyer-id" value="">
+                    <label for="paiement-loyer-rapport">Numéro de Rapport:</label>
+                    <input type="text" id="paiement-loyer-rapport" readonly placeholder="Généré automatiquement (Ex: LOY-2025-001)">
+
+                    <label for="paiement-loyer-locataire">Nom & Prénom Locataire:</label>
+                    <select id="paiement-loyer-locataire" required>
+                        <option value="" disabled selected hidden>-- Sélectionnez un locataire --</option>
+                        </select>
+
+                    <label for="paiement-loyer-type-entreprise">Type d'entreprise:</label>
+                    <select id="paiement-loyer-type-entreprise" required>
+                        <option value="" disabled selected hidden>-- Sélectionnez un type d'entreprise --</option>
+                        </select>
+
+                    <label for="paiement-loyer-code-maison">Code Maison:</label>
+                    <input type="text" id="paiement-loyer-code-maison" readonly placeholder="S'affiche automatiquement">
+
+                    <label for="paiement-loyer-date">Date du Paiement:</label>
+                    <input type="date" id="paiement-loyer-date" required>
+
+                    <label for="paiement-loyer-mois">Mois de Loyer:</label>
+                    <select id="paiement-loyer-mois" required>
+                        <option value="" disabled selected hidden>-- Sélectionnez un mois --</option>
+                        <option value="Janvier">Janvier</option>
+                        <option value="Février">Février</option>
+                        <option value="Mars">Mars</option>
+                        <option value="Avril">Avril</option>
+                        <option value="Mai">Mai</option>
+                        <option value="Juin">Juin</option>
+                        <option value="Juillet">Juillet</option>
+                        <option value="Août">Août</option>
+                        <option value="Septembre">Septembre</option>
+                        <option value="Octobre">Octobre</option>
+                        <option value="Novembre">Novembre</option>
+                        <option value="Décembre">Décembre</option>
+                    </select>
+
+                    <label for="paiement-loyer-prix">Prix du Loyer:</label>
+                    <input type="number" id="paiement-loyer-prix" step="0.01" readonly min="0" placeholder="S'affiche automatiquement">
+
+                    <label for="paiement-loyer-depenses">Dépenses Associées:</label>
+                    <input type="number" id="paiement-loyer-depenses" step="0.01" value="0" min="0" placeholder="Ex: 25000.00">
+
+                    <label for="paiement-loyer-justificatifs">Justificatifs:</label>
+                    <input type="file" id="paiement-loyer-justificatifs" accept="image/*,.pdf" multiple aria-describedby="justificatifs-help">
+                    <small id="justificatifs-help">Téléchargez les photos ou PDFs des justificatifs (reçus, etc.).</small>
+
+                    <button type="submit">Enregistrer Paiement</button>
+                </form>
+
+                <h3>Tableau des Paiements de Loyer
+                    <button type="button" class="print-button" data-target-id="paiement-loyer-table" data-receipt-title="Reçu Tableau des Paiements de Loyer">Imprimer Tableau</button>
+                </h3>
+                <table id="paiement-loyer-table">
+                    <caption>Tableau des paiements de loyer enregistrés</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Numéro de Rapport</th>
+                            <th scope="col">Nom & Prénom Locataire</th>
+                            <th scope="col">Type d'entreprise</th>
+                            <th scope="col">Code Maison</th>
+                            <th scope="col">Date du Paiement</th>
+                            <th scope="col">Mois de Loyer</th>
+                            <th scope="col">Prix du Loyer</th>
+                            <th scope="col">Dépenses Associées</th>
+                            <th scope="col">Justificatifs</th>
+                            <th scope="col">Nom du Responsable</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+
+            ---
+
+            <section id="point-de-vente-section" class="form-section">
+                <h2>Formulaire Ajout de Point de Vente</h2>
+                <p class="subtitle">Ajoutez un nouveau point de vente au système.</p>
+                <form id="point-de-vente-form" class="responsive-form">
+                    <input type="hidden" id="point-de-vente-id" value="">
+                    <label for="pdv-rapport">Numéro de Rapport:</label>
+                    <input type="text" id="pdv-rapport" readonly placeholder="Généré automatiquement (Ex: PDV-2025-001)">
+
+                    <label for="pdv-nom">Nom du Point de Vente:</label>
+                    <input type="text" id="pdv-nom" required placeholder="Ex: Agence Centre-Ville" autocomplete="organization">
+
+                    <label for="pdv-vendeur">Vendeur principal:</label>
+                    <input type="text" id="pdv-vendeur" required placeholder="Ex: Paul Martin" autocomplete="name">
+
+                    <label for="pdv-telephone">Téléphone:</label>
+                    <input type="tel" id="pdv-telephone" required placeholder="Ex: +242 06 987 6543" autocomplete="tel">
+
+                    <label for="pdv-autres-vendeurs">Autres Vendeurs (optionnel):</label>
+                    <textarea id="pdv-autres-vendeurs" placeholder="Noms séparés par des virgules (Ex: Aline, Marc, Sophie)"></textarea>
+
+                    <label for="pdv-adresse">Adresse & Quartier:</label>
+                    <input type="text" id="pdv-adresse" required placeholder="Ex: 50 Avenue des Roses, Quartier Industriel" autocomplete="address-line1">
+
+                    <label for="pdv-superviseur">Nom & Prénom (Superviseur):</label>
+                    <select id="pdv-superviseur" required>
+                        <option value="" disabled selected hidden>-- Sélectionnez un superviseur --</option>
+                        </select>
+
+                    <button type="submit">Enregistrer Point de Vente</button>
+                </form>
+
+                <h3>Tableau des Points de Vente
+                    <button type="button" class="print-button" data-target-id="point-de-vente-table" data-receipt-title="Reçu Tableau des Points de Vente">Imprimer Tableau</button>
+                </h3>
+                <table id="point-de-vente-table">
+                    <caption>Tableau des points de vente enregistrés</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Numéro de Rapport</th>
+                            <th scope="col">Nom du Point de Vente</th>
+                            <th scope="col">Vendeur principal</th>
+                            <th scope="col">Téléphone</th>
+                            <th scope="col">Autres Vendeurs</th>
+                            <th scope="col">Adresse & Quartier</th>
+                            <th scope="col">Superviseur</th>
+                            <th scope="col">Nom du Responsable (App)</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+
+            ---
+
+            <section id="versement-section" class="form-section">
+                <h2>Formulaire Versement des Points de Vente</h2>
+                <p class="subtitle">Enregistrez les versements et les dépenses des points de vente.</p>
+                <form id="versement-form" class="responsive-form">
+                    <input type="hidden" id="versement-id" value="">
+                    <label for="versement-numero">Numéro de Rapport:</label>
+                    <input type="text" id="versement-numero" readonly placeholder="Généré automatiquement (Ex: VPV-2025-001)">
+
+                    <label for="versement-entreprise">Type d'entreprise:</label>
+                    <select id="versement-entreprise" required>
+                        <option value="" disabled selected hidden>-- Sélectionnez une entreprise --</option>
+                        </select>
+
+                    <label for="versement-point-de-vente">Point de Vente:</label>
+                    <select id="versement-point-de-vente" required>
+                        <option value="" disabled selected hidden>-- Sélectionnez un point de vente --</option>
+                        </select>
+
+                    <label for="versement-superviseur">Nom & Prénom (Superviseur):</label>
+                    <input type="text" id="versement-superviseur" readonly placeholder="S'affiche automatiquement">
+
+                    <label for="versement-vendeur-principal">Vendeur Principal:</label>
+                    <input type="text" id="versement-vendeur-principal" readonly placeholder="S'affiche automatiquement">
+
+                    <label for="versement-montant">Montant Versé:</label>
+                    <input type="number" id="versement-montant" step="0.01" required min="0" placeholder="Ex: 100000.00">
+
+                    <label for="versement-depenses">Dépenses:</label>
+                    <input type="number" id="versement-depenses" step="0.01" required min="0" placeholder="Ex: 5000.00">
+
+                    <label for="versement-description">Description:</label>
+                    <textarea id="versement-description" placeholder="Détails du versement ou de la dépense..."></textarea>
+
+                    <button type="submit">Enregistrer Versement</button>
+                </form>
+
+                <h3>Tableau des Versements des Points de Vente
+                    <button type="button" class="print-button" data-target-id="versement-table" data-receipt-title="Reçu Tableau des Versements des Points de Vente">Imprimer Tableau</button>
+                </h3>
+                <table id="versement-table">
+                    <caption>Tableau des versements des points de vente enregistrés</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Numéro de Rapport</th>
+                            <th scope="col">Type d'entreprise</th>
+                            <th scope="col">Point de Vente</th>
+                            <th scope="col">Superviseur</th>
+                            <th scope="col">Vendeur Principal</th>
+                            <th scope="col">Montant Versé</th>
+                            <th scope="col">Dépenses</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Nom du Responsable</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+
+            ---
+
+            <section id="bilan-section" class="form-section">
+                <h2>Bilan Global</h2>
+                <p class="subtitle">Consultez le bilan financier global de toutes les opérations.</p>
+                <div class="summary-cards">
+                    <div class="card">
+                        <h3>Total des Loyers Reçus</h3>
+                        <p id="total-loyers-recus">0.00 FCFA</p>
+                    </div>
+                    <div class="card">
+                        <h3>Total des Versements Travailleurs Directs</h3>
+                        <p id="total-vtd">0.00 FCFA</p>
+                    </div>
+                    <div class="card">
+                        <h3>Total des Dépenses (Loyers)</h3>
+                        <p id="total-depenses-loyers">0.00 FCFA</p>
+                    </div>
+                    <div class="card">
+                        <h3>Total des Dépenses (VDT)</h3>
+                        <p id="total-depenses-vtd">0.00 FCFA</p>
+                    </div>
+                    <div class="card">
+                        <h3>Total des Versements (PDV)</h3>
+                        <p id="total-versements-pdv">0.00 FCFA</p>
+                    </div>
+                     <div class="card">
+                        <h3>Total des Dépenses (PDV)</h3>
+                        <p id="total-depenses-pdv">0.00 FCFA</p>
+                    </div>
+                    <div class="card">
+                        <h3>Solde Global Net</h3>
+                        <p id="solde-global-net">0.00 FCFA</p>
+                    </div>
+                </div>
+
+                <h3>Détail des Transactions (Paiements de Loyer)</h3>
+                <table id="bilan-paiements-loyer-table">
+                    <caption>Transactions détaillées des paiements de loyer</caption>
+                    <thead>
+                        <tr>
+                            <th>Numéro de Rapport</th>
+                            <th>Locataire</th>
+                            <th>Mois</th>
+                            <th>Montant</th>
+                            <th>Dépenses</th>
+                            <th>Date</th>
+                            <th>Responsable</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+
+                <h3>Détail des Transactions (Versements Travailleurs Directs)</h3>
+                <table id="bilan-vtd-table">
+                    <caption>Transactions détaillées des versements aux travailleurs directs</caption>
+                    <thead>
+                        <tr>
+                            <th>Numéro de Rapport</th>
+                            <th>Nom & Prénom</th>
+                            <th>Montant Versé</th>
+                            <th>Dépenses</th>
+                            <th>Date</th>
+                            <th>Responsable</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+
+                <h3>Détail des Transactions (Versements Points de Vente)</h3>
+                <table id="bilan-versements-pdv-table">
+                    <caption>Transactions détaillées des versements des points de vente</caption>
+                    <thead>
+                        <tr>
+                            <th>Numéro de Rapport</th>
+                            <th>Point de Vente</th>
+                            <th>Montant Versé</th>
+                            <th>Dépenses</th>
+                            <th>Date</th>
+                            <th>Responsable</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+
+            ---
+
+            <section id="diagrammes-section" class="form-section">
+                <h2>Diagrammes</h2>
+                <p class="subtitle">Visualisation graphique des données financières.</p>
+                <div class="chart-container">
+                    <h3>Revenus par Mois (Loyers)</h3>
+                    <canvas id="loyerChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Dépenses par Catégorie</h3>
+                    <canvas id="depensesChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Comparaison Loyers vs Versements TD</h3>
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </section>
+
+            ---
+
+            <section id="rapport-reçu-section" class="form-section">
+                <h2>Reçu de Rapport</h2>
+                <p class="subtitle">Visualisez et imprimez les reçus détaillés des rapports.</p>
+
+                <div class="report-controls">
+                    <label for="report-month">Mois:</label>
+                    <select id="report-month" required>
+                        <option value="" disabled selected hidden>-- Sélectionnez un mois --</option>
+                        <option value="01">Janvier</option>
+                        <option value="02">Février</option>
+                        <option value="03">Mars</option>
+                        <option value="04">Avril</option>
+                        <option value="05">Mai</option>
+                        <option value="06">Juin</option>
+                        <option value="07">Juillet</option>
+                        <option value="08">Août</option>
+                        <option value="09">Septembre</option>
+                        <option value="10">Octobre</option>
+                        <option value="11">Novembre</option>
+                        <option value="12">Décembre</option>
+                    </select>
+
+                    <label for="report-year">Année:</label>
+                    <input type="number" id="report-year" min="2020" max="2100" value="2025" required placeholder="Ex: 2025">
+
+                    <label for="report-type-selection">Type de Rapport:</label>
+                    <select id="report-type-selection" required>
+                        <option value="" disabled selected hidden>-- Sélectionnez un type de rapport --</option>
+                        <option value="entreprise">Entreprise</option>
+                        <option value="superviseur">Superviseur</option>
+                        <option value="travailleur-directe">Travailleur Direct</option>
+                        <option value="formulaire-versement-travailleur-directe">Versement Travailleur Direct</option>
+                        <option value="maison">Enregistrer Maison</option>
+                        <option value="locataire">Locataire</option>
+                        <option value="paiement-loyer">Paiement Loyer</option>
+                        <option value="point-de-vente">Ajout de Point de Vente</option>
+                        <option value="versement">Versement des Points de Vente</option>
+                        <option value="bilan">Bilan Global</option>
+                        <option value="diagrammes">Diagrammes</option>
+                    </select>
+
+                    <label for="report-number-selection">Numéro de Rapport:</label>
+                    <select id="report-number-selection" required>
+                        <option value="" disabled selected hidden>-- Sélectionnez un numéro de rapport --</option>
+                        </select>
+
+                    <button type="button" id="imprimer-liste-tableau-button" class="print-button">Imprimer Liste du Tableau</button>
+                    <button type="button" id="imprimer-reçu-button" class="print-button">Imprimer Reçu</button>
+                </div>
+
+                <div id="report-details-container" class="receipt-preview">
+                    <p>Sélectionnez un type de rapport, un mois, une année et un numéro de rapport pour afficher les détails.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script> 
+</body>
+</html>

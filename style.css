@@ -1,0 +1,562 @@
+/* Optimized style Caisse.css with Genius (CSS Variables) */
+
+:root {
+    /* Colors */
+    --primary-color: #2c3e50; /* Header, form section titles, chart titles */
+    --secondary-color: #34495e; /* Sidebar background */
+    --accent-color: #3498db; /* Sidebar active/hover, form h2 border, table headers */
+    --background-light: #f4f7f6; /* Body background */
+    --background-white: #fff; /* Container, form section background */
+    --background-faded: #fdfdfd; /* Responsive form background */
+    --background-striped-table: #f9f9f9; /* Table even rows */
+    --background-hover-table: #f1f1f1; /* Table row hover */
+    --text-dark: #333; /* General text */
+    --text-medium: #555; /* Label text */
+    --text-light: #ecf0f1; /* Header/sidebar text */
+    --border-light: #ccc; /* Input borders */
+    --border-medium: #e0e0e0; /* Responsive form border */
+    --border-dark: #ddd; /* Table borders */
+
+    /* Action Colors */
+    --success-button: #28a745;
+    --success-button-hover: #218838;
+    --edit-button: #ffc107;
+    --edit-button-hover: #e0a800;
+    --delete-button: #dc3545;
+    --delete-button-hover: #c82333;
+    --print-button: #6c757d;
+    --print-button-hover: #5a6268;
+
+    /* Spacing */
+    --spacing-xs: 5px;
+    --spacing-sm: 8px;
+    --spacing-md: 10px;
+    --spacing-lg: 15px;
+    --spacing-xl: 20px;
+    --spacing-xxl: 30px;
+
+    /* Border Radii */
+    --radius-sm: 4px;
+    --radius-md: 5px;
+    --radius-lg: 8px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 5px rgba(0,0,0,.2); /* Header shadow */
+    --shadow-md: 0 0 10px rgba(0,0,0,.1); /* Container shadow */
+    --shadow-lg: 0 2px 8px rgba(0,0,0,.1); /* Form section shadow */
+    --shadow-table: 0 0 5px rgba(0,0,0,.05); /* Table shadow */
+    --shadow-sidebar: 2px 0 5px rgba(0,0,0,.1); /* Sidebar shadow */
+}
+
+/* General Styling */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.header {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: 2em;
+}
+
+.header-info-right {
+    text-align: right;
+}
+
+.header-info-right p {
+    margin: var(--spacing-xs) 0;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--spacing-xs);
+}
+
+#responsable-name {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    font-size: 0.9em;
+    width: 180px;
+    background-color: #f8f8f8; /* Specific light grey, not a general variable */
+    color: var(--text-dark);
+}
+
+.container {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: var(--spacing-xl) auto;
+    background-color: var(--background-white);
+    box-shadow: var(--shadow-md);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    width: 250px;
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-sidebar);
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-xxl);
+    color: var(--text-light);
+    font-size: 1.5em;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    margin-bottom: var(--spacing-md);
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 12px var(--spacing-lg);
+    color: var(--text-light);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: background-color 0.3s ease;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+    background-color: var(--accent-color);
+}
+
+/* Main Content Area */
+.content {
+    flex: 1;
+    padding: var(--spacing-xxl);
+    overflow-y: auto;
+}
+
+.form-section {
+    display: none;
+    background-color: var(--background-white);
+    padding: 25px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    margin-bottom: var(--spacing-xxl);
+}
+
+.form-section.active {
+    display: block;
+}
+
+.form-section h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: var(--spacing-xl);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: var(--spacing-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Forms - Improved Layout */
+.responsive-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xxl);
+    padding: var(--spacing-lg);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-lg);
+    background-color: var(--background-faded);
+}
+
+.responsive-form label {
+    font-weight: bold;
+    color: var(--text-medium);
+    grid-column: span 1;
+    align-self: center;
+}
+
+.responsive-form input[type="text"],
+.responsive-form input[type="tel"],
+.responsive-form input[type="number"],
+.responsive-form input[type="file"],
+.responsive-form input[type="date"], /* Added for date inputs */
+.responsive-form textarea,
+.responsive-form select {
+    width: calc(100% - 20px);
+    padding: var(--spacing-md);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+.responsive-form textarea {
+    resize: vertical;
+    min-height: 80px;
+    grid-column: span 2;
+}
+
+.responsive-form button[type="submit"] {
+    background-color: var(--success-button);
+    color: white;
+    padding: 12px var(--spacing-xl);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+    margin-top: var(--spacing-md);
+    grid-column: span 2;
+    justify-self: end;
+    width: auto;
+}
+
+.responsive-form button[type="submit"]:hover {
+    background-color: var(--success-button-hover);
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--spacing-xl);
+    box-shadow: var(--shadow-table);
+}
+
+table caption { /* Added caption styling */
+    caption-side: top;
+    text-align: left;
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+table th, table td {
+    border: 1px solid var(--border-dark);
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-align: left;
+    vertical-align: top;
+}
+
+table th {
+    background-color: var(--accent-color);
+    color: white;
+    font-weight: bold;
+}
+
+table tr:nth-child(even) {
+    background-color: var(--background-striped-table);
+}
+
+table tr:hover {
+    background-color: var(--background-hover-table);
+}
+
+.action-buttons button {
+    padding: 6px var(--spacing-md);
+    margin-right: var(--spacing-xs);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s ease;
+}
+
+.action-buttons .edit-btn {
+    background-color: var(--edit-button);
+    color: var(--text-dark);
+}
+
+.action-buttons .edit-btn:hover {
+    background-color: var(--edit-button-hover);
+}
+
+.action-buttons .delete-btn {
+    background-color: var(--delete-button);
+    color: white;
+}
+
+.action-buttons .delete-btn:hover {
+    background-color: var(--delete-button-hover);
+}
+
+/* Print Buttons */
+.print-button {
+    background-color: var(--print-button);
+    color: white;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+
+.print-button:hover {
+    background-color: var(--print-button-hover);
+}
+
+/* Charts Container */
+.charts-container {
+    margin-top: var(--spacing-xxl);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xl);
+    justify-content: center;
+}
+
+.chart-item {
+    background-color: #f8f9fa; /* Specific light grey, not a general variable */
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Specific chart shadow */
+    flex: 1;
+    min-width: 350px;
+    max-width: 48%;
+    box-sizing: border-box;
+}
+
+.chart-item h3 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Bilan Section - specific styling */
+#bilan-results {
+    margin-top: var(--spacing-xxl);
+    padding: var(--spacing-xl);
+    background-color: #e6ffe6; /* Specific green for bilan success */
+    border: 1px solid #c3e6cb; /* Specific green border */
+    border-radius: var(--radius-lg);
+}
+
+#bilan-results h3 {
+    color: var(--success-button);
+    margin-top: 0;
+}
+
+#bilan-results p {
+    font-size: 1.1em;
+    margin-bottom: var(--spacing-sm);
+}
+
+#bilan-results span {
+    font-weight: bold;
+    color: #007bff; /* Specific blue, often used for links/primary info */
+}
+
+
+/* --- Print Specific Styles for Receipts --- */
+@media print {
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--background-white);
+    }
+    /* Hide elements not needed in print view */
+    .header, .sidebar, form, .print-button, .bilan-options, #generer-bilan, .action-buttons, small {
+        display: none !important;
+    }
+    /* Ensure only the active content section is visible */
+    .container {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        display: block;
+        width: 100%;
+    }
+    .content {
+        padding: 0;
+    }
+    /* Ensure active form sections are displayed for printing */
+    .form-section.active, #bilan-section.active, #diagrammes-section.active,
+    #rapport-reçu-section.active { /* Ensure rapport-reçu-section is also active */
+        display: block !important;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    /* Professional Print Header for all receipts */
+    .print-receipt-header {
+        text-align: center;
+        margin-bottom: var(--spacing-xxl);
+        padding-bottom: var(--spacing-lg);
+        border-bottom: 2px solid #000;
+    }
+    .print-receipt-header h1 {
+        font-size: 2em;
+        margin-bottom: var(--spacing-md);
+        color: #000;
+    }
+    .print-receipt-header p {
+        font-size: 1em;
+        margin: 3px 0;
+        color: var(--text-dark);
+    }
+    .print-receipt-header .receipt-title {
+        font-weight: bold;
+        font-size: 1.3em;
+        margin-top: var(--spacing-lg);
+        padding-top: var(--spacing-md);
+        border-top: 1px dashed #999;
+    }
+
+    /* Table styling for print */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: var(--spacing-xl);
+    }
+    table caption {
+        caption-side: top;
+        text-align: left;
+        margin-bottom: var(--spacing-sm);
+        font-size: 1.1em;
+        font-weight: bold;
+        color: #000;
+    }
+    table th, table td {
+        border: 1px solid #000;
+        padding: var(--spacing-sm) 12px;
+        text-align: left;
+        font-size: 0.85em;
+        color: #000;
+    }
+    table th {
+        background-color: #f0f0f0 !important;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+        font-weight: bold;
+    }
+    table tr:nth-child(even) {
+        background-color: #fafafa !important;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+    }
+
+    /* Fields in print receipts (if they are dynamically generated, e.g., in #rapport-reçu-section) */
+    /* Assuming you might display form-like data in the receipt section as plain text or divs */
+    .receipt-data-field {
+        display: flex;
+        justify-content: space-between;
+        padding: var(--spacing-sm) 0;
+        border-bottom: 1px dashed #ccc;
+        font-size: 1em;
+        color: #000;
+    }
+
+    .receipt-data-field strong {
+        flex-basis: 40%;
+        color: #555; /* Label color in print */
+    }
+
+    .receipt-data-field span {
+        flex-basis: 58%;
+        text-align: right;
+        font-weight: normal;
+        color: #000; /* Value color in print */
+    }
+
+    /* Specific styling for image/file links in print */
+    .print-file-link {
+        color: #007bff; /* Standard link blue */
+        text-decoration: underline;
+    }
+
+    /* Charts specific print */
+    #charts-container-all { /* If you have a wrapper for all charts in print */
+        display: block !important;
+        box-shadow: none;
+        margin-top: var(--spacing-xl);
+    }
+    .chart-item {
+        margin-bottom: var(--spacing-xxl);
+        page-break-inside: avoid;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none;
+        padding: 0;
+    }
+    canvas {
+        max-width: 100% !important;
+        height: auto !important;
+        display: block;
+        margin: 0 auto;
+    }
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: var(--spacing-lg);
+    }
+
+    .content {
+        padding: var(--spacing-lg);
+    }
+
+    .responsive-form {
+        grid-template-columns: 1fr;
+    }
+    .responsive-form textarea,
+    .responsive-form button[type="submit"] {
+        grid-column: span 1;
+        justify-self: stretch;
+    }
+
+    .header {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--spacing-md);
+    }
+    .header-info-right {
+        text-align: center;
+        width: 100%;
+    }
+    .header-info-right p {
+        justify-content: center;
+    }
+
+    .charts-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .chart-item {
+        min-width: unset;
+        max-width: 100%;
+    }
+}
